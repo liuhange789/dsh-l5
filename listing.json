@@ -1,0 +1,39 @@
+{
+  "name": "dsh-l5",
+  "displayName": {
+    "en": "L5 Ready",
+    "zh": "L5 自检"
+  },
+  "tagline": {
+    "en": "For plugin authors: validate manifest, dsh.",
+    "zh": "发布前先过一遍，别再卡在\"不兼容\""
+  },
+  "description": {
+    "en": "For plugin authors: validate manifest, dsh.bundle declaration, engines range, locale metadata, install command and a sandboxed install smoke before you publish, with a fix suggestion per failed check and the README block registries expect.",
+    "zh": "给插件作者用：发布前校验 manifest、dsh.bundle 声明、engines 区间、locale 元数据、安装命令和沙箱安装冒烟测试，每一项失败都给具体改法，并生成索引站要的那段 README。"
+  },
+  "tags": [
+    "dsh",
+    "plugin-dev",
+    "publish",
+    "l5",
+    "manifest"
+  ],
+  "tools": [
+    "l5_check",
+    "l5_fix_plan",
+    "l5_readme_block"
+  ],
+  "commands": [
+    "l5",
+    "l5-fix"
+  ],
+  "install": "dsh plugin --profile web add dsh-l5",
+  "compat": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0",
+    "node": ">=20",
+    "l5": true
+  },
+  "license": "MIT",
+  "price": 0
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "L5 自检",
+    "description": "给插件作者用：发布前校验 manifest、dsh.bundle 声明、engines 区间、locale 元数据、安装命令和沙箱安装冒烟测试，每一项失败都给具体改法，并生成索引站要的那段 README。"
+  }
+}
