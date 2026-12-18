@@ -129,6 +129,9 @@ test('range and secret helpers behave on the edge cases', async () => {
     await writeFile(path.join(dir, 'lib', 'a.js'), 'const token = "ghp_abcdefghijklmnopqrstuvwx"\n')
     const hits = await scanForSecrets(path.join(dir, 'lib'))
     assert.equal(hits.length, 1)
+    assert.equal(hits[0].file, 'a.js')
+    assert.match(hits[0].type, /API key|token|private key/)
+    assert.ok(!JSON.stringify(hits[0]).includes('sk-abcdefghijklmnopqrst'), 'the matched secret value must not be echoed')
   } finally {
     await rm(root, { recursive: true, force: true })
   }
@@ -139,7 +142,7 @@ test('tools and commands answer through the host adapters', async () => {
   try {
     const dir = await makePlugin(root)
     const state = mockCtx()
-    const ctx = { ...state, commands: state.commandsApi, tools: state.toolsApi }
+    const ctx = { ...state, commands: state.commandsApi, tools: state.toolsApi, authorizedPaths: [root] }
     const dispose = apply(ctx, { locale: 'en' })
 
     const checked = await state.tools.get('l5_check').execute({ dir }, {})
