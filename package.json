@@ -1,6 +1,6 @@
 {
   "name": "dsh-l5",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "For plugin authors: validate manifest, dsh.bundle declaration, engines range, locale metadata, install command and a sandboxed install smoke before you publish, with a fix suggestion per failed check and the README block registries expect.",
   "keywords": [
     "dsh",
